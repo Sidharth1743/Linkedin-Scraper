@@ -1,0 +1,64 @@
+<!-- templates/index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LinkedIn Scraper</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container mt-5">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="card">
+                    <div class="card-header bg-primary text-white">
+                        <h1 class="h3 mb-0">LinkedIn Scraper</h1>
+                    </div>
+                    <div class="card-body">
+                        {% with messages = get_flashed_messages(with_categories=true) %}
+                            {% if messages %}
+                                {% for category, message in messages %}
+                                    <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+                                        {{ message }}
+                                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                                    </div>
+                                {% endfor %}
+                            {% endif %}
+                        {% endwith %}
+                        
+                        <form method="POST" action="{{ url_for('scrape') }}">
+                            <div class="mb-3">
+                                <label for="users" class="form-label">LinkedIn Users</label>
+                                <textarea class="form-control" id="users" name="users" rows="5" required
+                                    placeholder="Enter LinkedIn profile URLs or usernames (one per line)&#10;Examples:&#10;• https://www.linkedin.com/in/username/&#10;• username"></textarea>
+                                <div class="form-text">Enter one LinkedIn profile URL or username per line</div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="date_range" class="form-label">Date Range (Optional)</label>
+                                <input type="text" class="form-control" id="date_range" name="date_range"
+                                    placeholder="DD.MM.YYYY - DD.MM.YYYY (e.g., 25.09.2025 - 28.09.2025)">
+                                <div class="form-text">Leave empty to collect recent posts only</div>
+                            </div>
+                            
+                            <div class="d-grid">
+                                <button type="submit" class="btn btn-primary">Start Scraping</button>
+                            </div>
+                        </form>
+                        
+                        <hr>
+                        
+                        <div class="d-flex justify-content-between">
+                            <a href="{{ url_for('status') }}" class="btn btn-outline-info">Check Status</a>
+                            <a href="{{ url_for('cookies') }}" class="btn btn-outline-secondary">Manage Cookies</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
